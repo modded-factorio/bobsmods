@@ -9,7 +9,7 @@ Date: 27.09.2026
   Changes:
     - Various graphics and pipe connector updates #626
 ---------------------------------------------------------------------------------------------------
-Version: 3.0.0
+Version: 3.0.1
 Date: 29. 06. 2026
   Bugfixes:
     - Fixed Space Age compatibility #600
