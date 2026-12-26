@@ -626,7 +626,12 @@ script.on_event(defines.events.on_tick, function(event)
           local entity = storage.bobmods.inserters[player.index].entity
           if entity and (not entity.valid or not player.can_reach_entity(entity)) then
             bobmods.inserters.delete_gui(player.index)
-          elseif entity and entity.valid and storage.bobmods.inserters[player.index].pickup then
+          elseif
+            entity
+            and entity.valid
+            and storage.bobmods.inserters[player.index].pickup
+            and bobmods.inserters.grid_entities_enabled(player)
+          then
             bobmods.inserters.refresh_grid_entity_icons(storage.bobmods.inserters[player.index].pickup, entity)
             bobmods.inserters.refresh_grid_entity_icons(storage.bobmods.inserters[player.index].drop, entity)
           end
@@ -709,6 +714,11 @@ end)
 script.on_event(defines.events.on_runtime_mod_setting_changed, function(event)
   if event.setting == "bobmods-inserters-button-enable" then
     bobmods.logistics.create_gui_button(event.player_index)
+  elseif event.setting == "bobmods-inserters-show-grid-entities" and event.player_index then
+    local globtable = storage.bobmods.inserters and storage.bobmods.inserters[event.player_index]
+    if globtable and globtable.gui and globtable.gui.valid and globtable.entity and globtable.entity.valid then
+      bobmods.inserters.open_gui(globtable.entity, game.players[event.player_index])
+    end
   end
 end)
 
@@ -1485,7 +1495,8 @@ function bobmods.inserters.open_gui(entity, player)
       more_unlocked,
       more2_unlocked,
       near_unlocked,
-      entity
+      entity,
+      player
     )
   else
     gui = player.gui.screen.add({ type = "frame", name = "bob_inserter_gui", direction = "vertical" })
@@ -1535,7 +1546,8 @@ function bobmods.inserters.open_gui(entity, player)
       more_unlocked,
       more2_unlocked,
       near_unlocked,
-      entity
+      entity,
+      player
     )
 
     gui.auto_center = true
@@ -1546,6 +1558,11 @@ function bobmods.inserters.open_gui(entity, player)
   gui.style.bottom_padding = 8
   gui.style.vertically_stretchable = false
   gui.style.horizontally_stretchable = false
+end
+
+function bobmods.inserters.grid_entities_enabled(player)
+  return player
+    and settings.get_player_settings(player)["bobmods-inserters-show-grid-entities"].value
 end
 
 function bobmods.inserters.get_world_position_from_relative(entity, relative_pos)
@@ -1911,6 +1928,11 @@ function bobmods.inserters.get_button_grid(element)
 end
 
 function bobmods.inserters.add_position_cell(gui, name, style, entity)
+  if not bobmods.inserters._show_grid_entities then
+    gui.add({ type = "checkbox", name = name, state = false, style = style })
+    return
+  end
+
   local index = tonumber(string.match(name, "button(%d+)"))
   local cache = bobmods.inserters._current_footprint_cache
   local visual = entity and index and cache and bobmods.inserters.get_cell_visual_info(entity, index, cache) or nil
@@ -1967,8 +1989,10 @@ function bobmods.inserters.draw_inserter_gui_main_table(
   more_unlocked,
   more2_unlocked,
   near_unlocked,
-  entity
+  entity,
+  player
 )
+  bobmods.inserters._show_grid_entities = bobmods.inserters.grid_entities_enabled(player)
   local isshort = false
   local islong = false
   local islong2 = false
@@ -2094,8 +2118,10 @@ function bobmods.inserters.draw_offset_grid(gui, position)
 end
 
 function bobmods.inserters.draw_button_grid(gui, position, style, long, more, islong, long2, more2, islong2, isshort, entity)
-  bobmods.inserters._current_footprint_cache = (entity and entity.valid)
-    and bobmods.inserters.build_entity_footprint_cache(entity)
+  bobmods.inserters._current_footprint_cache = (
+    bobmods.inserters._show_grid_entities and entity and entity.valid
+  )
+      and bobmods.inserters.build_entity_footprint_cache(entity)
     or nil
   if long2 or islong2 then
     if more then
@@ -2422,11 +2448,13 @@ function bobmods.inserters.refresh_position_checkboxes(entity, player)
   if storage.bobmods.inserters[player.index].offset then
     bobmods.inserters.draw_button_offset_check(storage.bobmods.inserters[player.index].offset, drop_offset)
   end
-  if storage.bobmods.inserters[player.index].pickup then
-    bobmods.inserters.refresh_grid_entity_icons(storage.bobmods.inserters[player.index].pickup, entity)
-  end
-  if storage.bobmods.inserters[player.index].drop then
-    bobmods.inserters.refresh_grid_entity_icons(storage.bobmods.inserters[player.index].drop, entity)
+  if bobmods.inserters.grid_entities_enabled(player) then
+    if storage.bobmods.inserters[player.index].pickup then
+      bobmods.inserters.refresh_grid_entity_icons(storage.bobmods.inserters[player.index].pickup, entity)
+    end
+    if storage.bobmods.inserters[player.index].drop then
+      bobmods.inserters.refresh_grid_entity_icons(storage.bobmods.inserters[player.index].drop, entity)
+    end
   end
 end
 
@@ -2455,7 +2483,8 @@ offset: the index in table bobmods.inserters.offset_positions to define the offs
       tech_unlocked(force, bobmods.inserters.more_technology),
       tech_unlocked(force, bobmods.inserters.more2_technology),
       tech_unlocked(force, bobmods.inserters.near_technology),
-      data.entity
+      data.entity,
+      game.players[data.player_index]
     )
   end,
 

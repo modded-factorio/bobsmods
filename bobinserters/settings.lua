@@ -38,4 +38,10 @@ data:extend({
     setting_type = "runtime-per-user",
     default_value = true,
   },
+  {
+    type = "bool-setting",
+    name = "bobmods-inserters-show-grid-entities",
+    setting_type = "runtime-per-user",
+    default_value = true,
+  },
 })
