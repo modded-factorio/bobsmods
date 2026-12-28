@@ -5,7 +5,7 @@ data:extend({
     factoriopedia_description = { "technology-description.bob-artifact-radar" },
     icon = "__bobenemies__/graphics/icons/radar.png",
     flags = { "placeable-player", "player-creation" },
-    minable = { mining_time = 0.5, result = "bob-artifact-radar" },
+    minable = { mining_time = 0.1, result = "bob-artifact-radar" },
     fast_replaceable_group = "radar",
     max_health = 800,
     corpse = "big-remnants",

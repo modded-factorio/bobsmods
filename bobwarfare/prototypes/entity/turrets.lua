@@ -1720,7 +1720,7 @@ turret.name = "bob-artillery-turret-2"
 turret.inventory_size = 2
 turret.ammo_stack_limit = 50
 turret.automated_ammo_count = 10
-turret.minable = { mining_time = 1, result = "bob-artillery-turret-2" }
+turret.minable = { mining_time = 0.5, result = "bob-artillery-turret-2" }
 turret.max_health = 2500
 turret.gun = "bob-artillery-wagon-cannon-2"
 turret.turret_rotation_speed = 0.002
@@ -1778,7 +1778,7 @@ turret.name = "bob-artillery-turret-3"
 turret.inventory_size = 3
 turret.ammo_stack_limit = 50
 turret.automated_ammo_count = 15
-turret.minable = { mining_time = 1, result = "bob-artillery-turret-3" }
+turret.minable = { mining_time = 0.5, result = "bob-artillery-turret-3" }
 turret.max_health = 3000
 turret.gun = "bob-artillery-wagon-cannon-3"
 turret.turret_rotation_speed = 0.003

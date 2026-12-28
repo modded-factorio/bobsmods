@@ -13,7 +13,7 @@ then
       name = "bob-lab-alien",
       icon = "__bobtech__/graphics/icons/lab-alien.png",
       flags = { "placeable-player", "player-creation" },
-      minable = { mining_time = 1, result = "bob-lab-alien" },
+      minable = { mining_time = 0.2, result = "bob-lab-alien" },
       max_health = 200,
       corpse = "lab-remnants",
       dying_explosion = "medium-explosion",

@@ -425,7 +425,7 @@ if settings.startup["bobmods-mining-waterminers"].value == true and data.raw["re
       icon = "__bobmining__/graphics/icons/waterdrill.png",
       icon_size = 128,
       flags = { "placeable-neutral", "player-creation" },
-      minable = { mining_time = 1, result = "bob-water-miner-4" },
+      minable = { mining_time = 0.5, result = "bob-water-miner-4" },
       resource_categories = { "water" },
       max_health = 250,
       corpse = "pumpjack-remnants",

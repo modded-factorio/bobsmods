@@ -110,7 +110,7 @@ if settings.startup["bobmods-assembly-furnaces"].value == true and data.raw.furn
       icon = input.icon,
       icon_size = input.icon_size or 32,
       flags = { "placeable-neutral", "placeable-player", "player-creation" },
-      minable = { mining_time = 1, result = input.name },
+      minable = { mining_time = 0.2, result = input.name },
       max_health = input.max_health or 150,
       circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
       circuit_connector = circuit_connector_definitions["bob-electric-furnace"],

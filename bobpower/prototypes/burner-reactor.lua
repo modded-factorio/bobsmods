@@ -81,7 +81,7 @@ if settings.startup["bobmods-power-heatsources"].value == true then
       localised_description = { "entity-description.bob-burner-reactor", "750" },
       max_health = 300,
       flags = { "placeable-neutral", "player-creation" },
-      minable = { mining_time = 0.3, result = "bob-burner-reactor" },
+      minable = { mining_time = 0.5, result = "bob-burner-reactor" },
       collision_box = { { -1.2, -1.2 }, { 1.2, 1.2 } },
       selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
       corpse = "medium-remnants",

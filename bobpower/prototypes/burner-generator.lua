@@ -41,7 +41,7 @@ if settings.startup["bobmods-power-burnergenerator"].value == true then
       icon = "__bobpower__/graphics/icons/burner-generator.png",
       icon_size = 64,
       flags = { "placeable-neutral", "player-creation" },
-      minable = { mining_time = 0.5, result = "bob-burner-generator" },
+      minable = { mining_time = 0.3, result = "bob-burner-generator" },
       max_health = 200,
       corpse = "big-remnants",
       dying_explosion = "medium-explosion",

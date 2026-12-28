@@ -56,7 +56,7 @@ base_artillery_wagon.fast_replaceable_group = "artillery-wagon"
 local wagon = util.table.deepcopy(base_artillery_wagon)
 wagon.name = "bob-artillery-wagon-2"
 wagon.inventory_size = 2
-wagon.minable = { mining_time = 1, result = "bob-artillery-wagon-2" }
+wagon.minable = { mining_time = 0.5, result = "bob-artillery-wagon-2" }
 wagon.max_health = 800
 wagon.weight = 4500
 wagon.braking_force = 4.5
@@ -72,7 +72,7 @@ data:extend({ wagon })
 local wagon = util.table.deepcopy(base_artillery_wagon)
 wagon.name = "bob-artillery-wagon-3"
 wagon.inventory_size = 3
-wagon.minable = { mining_time = 1, result = "bob-artillery-wagon-3" }
+wagon.minable = { mining_time = 0.5, result = "bob-artillery-wagon-3" }
 wagon.max_health = 1000
 wagon.weight = 5000
 wagon.braking_force = 6
