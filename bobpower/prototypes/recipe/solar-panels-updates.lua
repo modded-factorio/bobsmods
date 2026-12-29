@@ -100,7 +100,6 @@ if settings.startup["bobmods-power-solar"].value == true then
       "bob-solar-panel-large-3",
       { type = "item", name = "bob-gilded-copper-cable", amount = 32 }
     )
-    bobmods.lib.tech.add_prerequisite("bob-solar-energy-3", "bob-advanced-processing-unit")
   end
 
   if data.raw.item["bob-silicon-wafer"] then

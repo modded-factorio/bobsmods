@@ -455,7 +455,6 @@ if data.raw.item["bob-gilded-copper-cable"] then
     "bob-vehicle-solar-panel-equipment-3",
     { type = "item", name = "bob-gilded-copper-cable", amount = 32 }
   )
-  bobmods.lib.tech.add_prerequisite("bob-vehicle-solar-panel-equipment-3", "bob-advanced-processing-unit")
 end
 
 if data.raw.item["bob-battery-2"] then
@@ -878,6 +877,7 @@ if data.raw.module["bob-speed-module-5"] then
     "bob-vehicle-fission-cell-equipment-6",
     { type = "item", name = "bob-productivity-module-5", amount = 1 }
   )
+  bobmods.lib.tech.remove_prerequisite("bob-vehicle-fission-cell-equipment-6", "efficiency-module-3")
   bobmods.lib.tech.add_prerequisite("bob-vehicle-fission-cell-equipment-6", "bob-speed-module-5")
   bobmods.lib.tech.add_prerequisite("bob-vehicle-fission-cell-equipment-6", "bob-productivity-module-5")
   if data.raw.module["bob-quality-module-5"] then

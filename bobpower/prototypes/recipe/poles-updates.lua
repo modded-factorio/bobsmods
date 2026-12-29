@@ -52,8 +52,8 @@ if settings.startup["bobmods-power-poles"].value == true then
     bobmods.lib.recipe.replace_ingredient("bob-medium-electric-pole-4", "copper-plate", "bob-gilded-copper-cable")
     bobmods.lib.recipe.replace_ingredient("bob-big-electric-pole-4", "copper-plate", "bob-gilded-copper-cable")
     bobmods.lib.recipe.replace_ingredient("bob-substation-4", "copper-plate", "bob-gilded-copper-cable")
-    bobmods.lib.tech.add_prerequisite("bob-electric-pole-4", "bob-advanced-processing-unit")
-    bobmods.lib.tech.add_prerequisite("bob-electric-substation-4", "bob-advanced-processing-unit")
+    bobmods.lib.tech.add_prerequisite("bob-electric-pole-4", "bob-gold-processing")
+    bobmods.lib.tech.add_prerequisite("bob-electric-substation-4", "bob-gold-processing")
   elseif data.raw.item["bob-gold-plate"] then
     bobmods.lib.recipe.replace_ingredient("bob-medium-electric-pole-4", "copper-plate", "bob-gold-plate")
     bobmods.lib.recipe.replace_ingredient("bob-big-electric-pole-4", "copper-plate", "bob-gold-plate")

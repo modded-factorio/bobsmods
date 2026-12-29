@@ -272,19 +272,12 @@ end
 
 if data.raw.technology["bob-robotics-4"] then
   bobmods.lib.tech.add_prerequisite("bob-robots-3", "bob-robotics-4")
-  if data.raw.item["bob-advanced-processing-unit"] then
-    bobmods.lib.tech.add_prerequisite("bob-robotics-4", "bob-advanced-processing-unit")
-  end
-  if data.raw.item["bob-silicon-nitride"] then
-    bobmods.lib.tech.add_prerequisite("bob-robotics-4", "bob-ceramics")
-  end
-else
-  if data.raw.item["bob-advanced-processing-unit"] then
-    bobmods.lib.tech.add_prerequisite("bob-robots-3", "bob-advanced-processing-unit")
-  end
-  if data.raw.item["bob-silicon-nitride"] then
-    bobmods.lib.tech.add_prerequisite("bob-robots-3", "bob-ceramics")
-  end
+elseif data.raw.item["bob-silicon-nitride"] then
+  bobmods.lib.tech.add_prerequisite("bob-robots-3", "bob-ceramics")
+end
+
+if data.raw.item["bob-advanced-processing-unit"] then
+  bobmods.lib.tech.add_prerequisite("bob-robots-3", "bob-advanced-processing-unit")
 end
 
 if data.raw.item["bob-battery-3"] and data.raw.technology["bob-battery-3"] then

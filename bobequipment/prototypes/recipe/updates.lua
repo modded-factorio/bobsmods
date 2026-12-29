@@ -432,7 +432,6 @@ if data.raw.item["bob-gilded-copper-cable"] then
     "bob-solar-panel-equipment-3",
     { type = "item", name = "bob-gilded-copper-cable", amount = 8 }
   )
-  bobmods.lib.tech.add_prerequisite("bob-solar-panel-equipment-3", "bob-advanced-processing-unit")
 end
 
 if data.raw.item["bob-battery-2"] then

@@ -59,7 +59,7 @@ bobmods.lib.tech.add_recipe_unlock("processing-unit", "bob-superior-circuit-boar
 bobmods.lib.tech.add_recipe_unlock("processing-unit", "processing-unit")
 
 if data.raw.recipe["bob-gilded-copper-cable"] then
-  bobmods.lib.tech.add_recipe_unlock("bob-advanced-processing-unit", "bob-gilded-copper-cable")
+  bobmods.lib.tech.add_recipe_unlock("bob-gold-processing", "bob-gilded-copper-cable")
 end
 
 bobmods.lib.tech.add_recipe_unlock("bob-advanced-processing-unit", "bob-processing-electronics")

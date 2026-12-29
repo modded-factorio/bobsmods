@@ -1,3 +1,13 @@
+-- Tier 3 modules use processing units. Advanced processing units aren't needed until tier 4
+for _, tech_name in pairs({
+  "speed-module-3",
+  "efficiency-module-3",
+  "productivity-module-3",
+  mods["quality"] and "quality-module-3" or nil,
+}) do
+  bobmods.lib.tech.remove_prerequisite(tech_name, "bob-advanced-processing-unit")
+end
+
 if mods["IndustrialRevolution"] then
   for _, recipe_name in pairs({
     "bob-module-case",

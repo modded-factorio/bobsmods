@@ -3,6 +3,7 @@ Version: 3.0.3
 Date: ???
   Changes:
     - Changed entity mining times to match the equivalent vanilla entities #654
+    - Removed unnecessary technology prerequisites #655
 ---------------------------------------------------------------------------------------------------
 Version: 3.0.2
 Date: 17.11.2026
